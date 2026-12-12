@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Untuk Obfuscator Script Roblox</title>
+  <style>
+    :root {
+      --bg-app: #04070f;
+      --bg-card: rgba(12, 19, 34, 0.86);
+      --bg-card-solid: #0c1322;
+      --bg-surface: #111b30;
+      --bg-input: #060a14;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --border-focus: #38bdf8;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #2563eb;
+      --accent-cyan: #06b6d4;
+      --accent-sky: #38bdf8;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --font-ui: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background-color: var(--bg-app);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(14, 165, 233, 0.18), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 90% 100%, rgba(37, 99, 235, 0.12), transparent 70%),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 18px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Glassmorphic Card */
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow:
+        0 20px 40px -15px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.45), transparent);
+      pointer-events: none;
+    }
+
+    /* Card 1: Hero & Controls */
+    .hero-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .hero-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(6, 182, 212, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-sky);
+      flex-shrink: 0;
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+    }
+
+    .hero-text-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.87rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .note-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      background: rgba(14, 165, 233, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-left: 3px solid var(--accent-sky);
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      line-height: 1.48;
+    }
+
+    .note-box svg {
+      color: var(--accent-sky);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 440px) {
+      .btn-row.utility-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn, .file-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      user-select: none;
+      text-decoration: none;
+      transition:
+        transform 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease,
+        filter 0.18s ease;
+    }
+
+    .btn:active, .file-label:active {
+      transform: scale(0.98);
+    }
+
+    .btn svg, .file-label svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn-secondary, .file-label {
+      background: linear-gradient(180deg, rgba(30, 41, 66, 0.9), rgba(20, 29, 48, 0.95));
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #e2e8f0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-secondary:hover, .file-label:hover {
+      background: linear-gradient(180deg, rgba(38, 53, 84, 0.95), rgba(26, 38, 62, 0.98));
+      border-color: var(--border-strong);
+      color: #ffffff;
+    }
+
+    .file-label {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .file-label input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      font-size: 48px;
+    }
+
+    .btn-obf {
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 50%, #06b6d4 100%);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow:
+        0 6px 20px -4px rgba(2, 132, 199, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-obf:hover {
+      filter: brightness(1.08);
+      box-shadow:
+        0 8px 24px -4px rgba(6, 182, 212, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-deobf {
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 55%, #0ea5e9 100%);
+      border: 1px solid rgba(94, 234, 212, 0.28);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow:
+        0 6px 20px -4px rgba(13, 148, 136, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-deobf:hover {
+      filter: brightness(1.08);
+      box-shadow:
+        0 8px 24px -4px rgba(14, 165, 233, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    /* Section Headings */
+    .card-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .heading-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .heading-left svg {
+      color: var(--accent-sky);
+      width: 18px;
+      height: 18px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+
+    /* Elemen disembunyikan dari tampilan UI */
+    .config-hidden,
+    .ui-hidden {
+      display: none !important;
+    }
+
+    .config-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .config-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .config-item.input-mode {
+      flex-direction: column;
+    }
+
+    .config-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .config-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .config-desc {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .text-input {
+      width: 100%;
+      margin-top: 6px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: #263554;
+      border-radius: 999px;
+    }
+
+    /* Status Banner */
+    .status-banner {
+      display: none;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      line-height: 1.45;
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    .status-banner.ok {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      color: #6ee7b7;
+    }
+
+    .status-banner.err {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      color: #fca5a5;
+    }
+
+    .status-banner.warn {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: #fcd34d;
+    }
+
+    /* Editor Grid */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .editor-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .editor-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .editor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 22px;
+      gap: 8px;
+    }
+
+    .editor-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* IDE Frame Wrapper for Textarea */
+    .code-frame {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .code-frame:focus-within {
+      border-color: var(--border-focus);
+      box-shadow:
+        inset 0 2px 10px rgba(0, 0, 0, 0.55),
+        0 0 0 3px rgba(56, 189, 248, 0.14);
+    }
+
+    .code-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+    }
+
+    .window-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .window-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.25);
+    }
+
+    .window-dots span:nth-child(1) { background: rgba(239, 68, 68, 0.65); }
+    .window-dots span:nth-child(2) { background: rgba(245, 158, 11, 0.65); }
+    .window-dots span:nth-child(3) { background: rgba(16, 185, 129, 0.65); }
+
+    .code-lang-tag {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    textarea.code-area {
+      width: 100%;
+      min-height: 280px;
+      resize: vertical;
+      background-color: transparent;
+      border: none;
+      padding: 13px 14px;
+      color: #f1f5f9;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      outline: none;
+      white-space: pre;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #1e293b transparent;
+    }
+
+    textarea.code-area::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+
+    textarea.code-area::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    textarea.code-area::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 999px;
+    }
+
+    textarea.code-area::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    textarea.code-area::placeholder,
+    textarea.code-area::-webkit-input-placeholder {
+      color: transparent !important;
+      opacity: 0 !important;
+    }
+
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 7px 14px;
+      font-size: 0.81rem;
+      border-radius: 10px;
+    }
+
+    .btn-sm svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Bar Pilihan File Unduhan */
+    .download-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 11px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .download-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-right: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .select-ext {
+      appearance: none;
+      -webkit-appearance: none;
+      min-height: 38px;
+      padding: 7px 30px 7px 12px;
+      border-radius: 9px;
+      background-color: var(--bg-input);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .select-ext:hover,
+    .select-ext:focus {
+      border-color: var(--border-focus);
+    }
+
+    .select-arrow {
+      position: absolute;
+      right: 10px;
+      pointer-events: none;
+      color: var(--text-sub);
+      width: 13px;
+      height: 13px;
+    }
+
+    .btn-dl {
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 4px 14px -3px rgba(6, 182, 212, 0.45);
+    }
+
+    .btn-dl:hover {
+      filter: brightness(1.08);
+    }
+
+    .footer-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 6px 0 8px;
+    }
+
+    .footer-note::before,
+    .footer-note::after {
+      content: "";
+      height: 1px;
+      width: 36px;
+      background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.22), transparent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Card 1: Header & Tombol Utama -->
+    <section class="card">
+      <div class="hero-header">
+        <div class="hero-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+        </div>
+        <div class="hero-text-wrap">
+          <h1 class="hero-title">Selamat datang di situs website kami.</h1>
+          <p class="hero-subtitle">Nikmati fitur obfuscator &amp; deobfuscator sepuasnya secara gratis.</p>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <span>
+          <strong>NOTE:</strong> Deobfuscator hanya memproses hasil obfuscator resmi dari situs website ini. hasil obfuscator dari situs website luar otomatis di tolak!
+        </span>
+      </div>
+
+      <div class="hero-buttons">
+        <div class="btn-row utility-row">
+          <label class="file-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span>Upload File Disini</span>
+            <input type="file" id="fileInput" accept=".lua,.luau,.txt" />
+          </label>
+          <button type="button" class="btn btn-secondary ui-hidden" id="btnPaste" aria-hidden="true">Tempel Clipboard</button>
+          <button type="button" class="btn btn-secondary" id="btnClear">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              <path d="M10 11v6"/>
+              <path d="M14 11v6"/>
+            </svg>
+            <span>Bersihkan Semua File</span>
+          </button>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-obf" id="btnObfuscate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span>Obfuscator</span>
+          </button>
+          <button type="button" class="btn btn-deobf" id="btnDeobfuscate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+            </svg>
+            <span>Deobfuscator</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card 2: Konfigurasi (Disembunyikan dari tampilan UI) -->
+    <section class="card config-hidden" aria-hidden="true">
+      <div class="card-heading">
+        <span>Konfigurasi Obfuscator</span>
+      </div>
+
+      <div class="config-list">
+        <div class="config-item locked">
+          <div class="config-info">
+            <div class="config-title">
+              <span>ARULL STUDIO Exclusive Lock &amp; Lossless Restore</span>
+              <span class="config-lock-tag">WAJIB AKTIF</span>
+            </div>
+            <div class="config-desc">
+              Mengunci payload dengan signature SHA-256 internal ARULL STUDIO sehingga deobfuscator menolak hasil obfuscator lain dan mengembalikan script 100% utuh.
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" checked disabled />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <label class="config-item">
+          <div class="config-info">
+            <div class="config-title">Banner ASCII ARULL STUDIO &amp; Discord Owner</div>
+            <div class="config-desc">
+              Menyertakan header blok komentar <code>--[[ ARULL STUDIO ]]--</code> beserta link Discord Owner di bagian atas hasil obfuscate.
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="optBanner" checked />
+            <span class="slider"></span>
+          </label>
+        </label>
+
+        <label class="config-item">
+          <div class="config-info">
+            <div class="config-title">Mode Full Chunk Execution (Sembunyikan Seluruh Kode)</div>
+            <div class="config-desc">
+              Jika aktif, seluruh kode dienkripsi penuh ke dalam <code>_C</code> dan dijalankan via <code>loadstring(_D(1))(...)</code>. Jika nonaktif, string diubah menjadi <code>(_D(1))</code>, <code>(_D(2))</code> di dalam blok <code>do ... end</code> (tanpa butuh loadstring).
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="optFullChunk" />
+            <span class="slider"></span>
+          </label>
+        </label>
+
+        <label class="config-item">
+          <div class="config-info">
+            <div class="config-title">Kunci Multi-Byte Acak pada _K</div>
+            <div class="config-desc">
+              Menggunakan kunci XOR acak setiap kali obfuscate (jika nonaktif, menggunakan kunci tunggal klasik seperti <code>_K={43}</code>).
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="optRandomKey" checked />
+            <span class="slider"></span>
+          </label>
+        </label>
+
+        <div class="config-item input-mode">
+          <div class="config-info">
+            <div class="config-title">Teks Discord Owner di Header</div>
+            <div class="config-desc">
+              Ditampilkan pada baris bawah banner ASCII ARULL STUDIO.
+            </div>
+          </div>
+          <input
+            type="text"
+            id="optDiscordOwner"
+            class="text-input"
+            value="Discord Owner : https://discord.com/users/1410357384504495126"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Card 3: Editor Input & Output -->
+    <section class="card">
+      <div class="card-heading">
+        <div class="heading-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"/>
+            <polyline points="8 6 2 12 8 18"/>
+          </svg>
+          <span>Tempel Script</span>
+        </div>
+        <span class="live-pill">
+          <span class="live-dot"></span>
+          <span>Luau Ready</span>
+        </span>
+      </div>
+
+      <div id="statusBanner" class="status-banner"></div>
+
+      <div class="editor-grid">
+        <div class="editor-box">
+          <div class="editor-header">
+            <span class="editor-label">Input Script</span>
+          </div>
+          <div class="code-frame">
+            <div class="code-topbar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang-tag">source.luau</span>
+            </div>
+            <textarea
+              id="inputCode"
+              class="code-area"
+              spellcheck="false"
+              placeholder="-- Tempel script Luau asli untuk di-obfuscate,&#10;-- atau tempel hasil obfuscate dari ARULL STUDIO untuk di-deobfuscate..."
+            ></textarea>
+          </div>
+          <div class="editor-actions ui-hidden" aria-hidden="true">
+            <button type="button" class="btn btn-secondary btn-sm ui-hidden" id="btnSample" aria-hidden="true">Isi Contoh Script</button>
+          </div>
+        </div>
+
+        <div class="editor-box">
+          <div class="editor-header">
+            <span class="editor-label">Hasil obfuscator/deobfuscator</span>
+          </div>
+          <div class="code-frame">
+            <div class="code-topbar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang-tag">output.luau</span>
+            </div>
+            <textarea
+              id="outputCode"
+              class="code-area"
+              spellcheck="false"
+              readonly
+              placeholder="Hasil obfuscate atau deobfuscate akan muncul di sini..."
+            ></textarea>
+          </div>
+          <div class="editor-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnCopy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span id="btnCopyText">Salin semua script</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm ui-hidden" id="btnMoveToInput" aria-hidden="true">Pindah ke Input</button>
+          </div>
+          <div class="download-bar">
+            <label for="downloadExt" class="download-label">Pilih file unduhan</label>
+            <div class="select-wrap">
+              <select id="downloadExt" class="select-ext" aria-label="Pilih file unduh">
+                <option value=".luau">.luau</option>
+                <option value=".lua">.lua</option>
+                <option value=".txt">.txt</option>
+              </select>
+              <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+            <button type="button" class="btn btn-sm btn-dl" id="btnDownload">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span id="btnDownloadText">Unduh file.luau</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Website By ARULL STUDIO
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Kunci rahasia internal ARULL STUDIO (mengunci deobfuscator agar hanya menerima hasil dari website ini)
+      const SITE_CIPHER_KEY = "ARULL_STUDIO::CIPHER_STREAM_KEY::2026_V2";
+      const SITE_AUTH_KEY   = "ARULL_STUDIO::EXCLUSIVE_AUTH_LOCK::2026_V2";
+      const MAGIC_PREFIX    = "AS26$V2$";
+
+      const ASCII_BANNER_LINES = [
+        "--[[",
+        "",
+        " █████╗ ██████╗ ██╗   ██╗██╗     ██╗     ",
+        "██╔══██╗██╔══██╗██║   ██║██║     ██║     ",
+        "███████║██████╔╝██║   ██║██║     ██║     ",
+        "██╔══██║██╔══██╗██║   ██║██║     ██║     ",
+        "██║  ██║██║  ██║╚██████╔╝███████╗███████╗",
+        "╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚══════╝",
+        "",
+        "███████╗████████╗██╗   ██╗██████╗ ██╗ ██████╗ ",
+        "██╔════╝╚══██╔══╝██║   ██║██╔══██╗██║██╔═══██╗",
+        "███████╗   ██║   ██║   ██║██║  ██║██║██║   ██║",
+        "╚════██║   ██║   ██║   ██║██║  ██║██║██║   ██║",
+        "███████║   ██║   ╚██████╔╝██████╔╝██║╚██████╔╝",
+        "╚══════╝   ╚═╝    ╚═════╝ ╚═════╝ ╚═╝ ╚═════╝ ",
+        ""
+      ];
+
+      const inputEl          = document.getElementById("inputCode");
+      const outputEl         = document.getElementById("outputCode");
+      const inputMetaEl      = document.getElementById("inputMeta");
+      const outputMetaEl     = document.getElementById("outputMeta");
+      const statusEl         = document.getElementById("statusBanner");
+      const fileInputEl      = document.getElementById("fileInput");
+      const downloadExtEl    = document.getElementById("downloadExt");
+      const btnDownloadEl    = document.getElementById("btnDownload");
+      const btnDownloadTxtEl = document.getElementById("btnDownloadText");
+      const btnCopyTxtEl     = document.getElementById("btnCopyText");
+
+      const optBannerEl       = document.getElementById("optBanner");
+      const optFullChunkEl    = document.getElementById("optFullChunk");
+      const optRandomKeyEl    = document.getElementById("optRandomKey");
+      const optDiscordOwnerEl = document.getElementById("optDiscordOwner");
+
+      let lastMode = "obfuscated";
+      let uploadedBaseName = "";
+
+      function extractBaseFileName(rawFileName) {
+        if (!rawFileName) return "";
+        let stem = rawFileName.trim();
+        let prev = "";
+        while (stem !== prev) {
+          prev = stem;
+          stem = stem.replace(/\.(luau|lua|txt)$/i, "").trim();
+          stem = stem.replace(/[._-](obfuscator|deobfuscator)$/i, "").trim();
+        }
+        stem = stem.replace(/\.[^/.]+$/, "").trim();
+        stem = stem.replace(/[._-](obfuscator|deobfuscator)$/i, "").trim();
+        return stem;
+      }
+
+      // Pure-JS SHA-256 (berjalan offline maupun online tanpa dependensi eksternal)
+      function sha256Bytes(msgBytes) {
+        const K = new Uint32Array([
+          0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+          0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+          0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+          0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+          0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+          0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+          0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+          0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+        ]);
+
+        let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+        let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+
+        const origLen = msgBytes.length;
+        const bitLenHi = Math.floor((origLen * 8) / 0x100000000);
+        const bitLenLo = (origLen * 8) >>> 0;
+
+        const padLen = (((origLen + 8) >> 6) + 1) << 6;
+        const padded = new Uint8Array(padLen);
+        padded.set(msgBytes);
+        padded[origLen] = 0x80;
+
+        const view = new DataView(padded.buffer);
+        view.setUint32(padLen - 8, bitLenHi, false);
+        view.setUint32(padLen - 4, bitLenLo, false);
+
+        const w = new Uint32Array(64);
+        const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+        for (let offset = 0; offset < padLen; offset += 64) {
+          for (let i = 0; i < 16; i++) {
+            w[i] = view.getUint32(offset + i * 4, false);
+          }
+          for (let i = 16; i < 64; i++) {
+            const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+            const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+            w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+          }
+
+          let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+
+          for (let i = 0; i < 64; i++) {
+            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            const ch = (e & f) ^ (~e & g);
+            const temp1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) >>> 0;
+
+            h = g; g = f; f = e;
+            e = (d + temp1) >>> 0;
+            d = c; c = b; b = a;
+            a = (temp1 + temp2) >>> 0;
+          }
+
+          h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+          h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+        }
+
+        const out = new Uint8Array(32);
+        const outView = new DataView(out.buffer);
+        [h0, h1, h2, h3, h4, h5, h6, h7].forEach((val, idx) => outView.setUint32(idx * 4, val, false));
+        return out;
+      }
+
+      const textEncoder = new TextEncoder();
+      const textDecoder = new TextDecoder("utf-8", { fatal: true });
+
+      function sha256StringBytes(str) {
+        return sha256Bytes(textEncoder.encode(str));
+      }
+
+      function bytesToHex(bytes) {
+        let hex = "";
+        for (let i = 0; i < bytes.length; i++) {
+          hex += bytes[i].toString(16).padStart(2, "0");
+        }
+        return hex;
+      }
+
+      function hexToBytes(hex) {
+        if (!hex || hex.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(hex)) {
+          return null;
+        }
+        const out = new Uint8Array(hex.length / 2);
+        for (let i = 0; i < out.length; i++) {
+          out[i] = parseInt(hex.substr(i * 2, 2), 16);
+        }
+        return out;
+      }
+
+      function randomBytes(len) {
+        const arr = new Uint8Array(len);
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(arr);
+        } else {
+          for (let i = 0; i < len; i++) {
+            arr[i] = Math.floor(Math.random() * 256);
+          }
+        }
+        return arr;
+      }
+
+      function encodeToLuaDecEscape(str, keyArr) {
+        const bytes = textEncoder.encode(str);
+        let out = '"';
+        for (let i = 0; i < bytes.length; i++) {
+          const k = keyArr[i % keyArr.length];
+          const x = (bytes[i] ^ k) & 0xff;
+          out += "\\" + String(x).padStart(3, "0");
+        }
+        out += '"';
+        return out;
+      }
+
+      function parseLuaStringToken(token) {
+        if (token.startsWith("[[") || token.startsWith("[=")) {
+          const openMatch = token.match(/^\[(=*)\[/);
+          if (!openMatch) return token;
+          const eq = openMatch[1];
+          let inner = token.slice(openMatch[0].length, token.length - (2 + eq.length));
+          if (inner.startsWith("\r\n")) inner = inner.slice(2);
+          else if (inner.startsWith("\n")) inner = inner.slice(1);
+          return inner;
+        }
+        const inner = token.slice(1, -1);
+        let res = "";
+        for (let i = 0; i < inner.length; i++) {
+          const ch = inner[i];
+          if (ch !== "\\") {
+            res += ch;
+            continue;
+          }
+          i++;
+          if (i >= inner.length) break;
+          const esc = inner[i];
+          if (esc === "n") res += "\n";
+          else if (esc === "r") res += "\r";
+          else if (esc === "t") res += "\t";
+          else if (esc === "a") res += "\x07";
+          else if (esc === "b") res += "\b";
+          else if (esc === "f") res += "\f";
+          else if (esc === "v") res += "\v";
+          else if (esc === "\\") res += "\\";
+          else if (esc === '"') res += '"';
+          else if (esc === "'") res += "'";
+          else if (esc === "\n") res += "\n";
+          else if (esc === "\r") {
+            if (inner[i + 1] === "\n") i++;
+            res += "\n";
+          } else if (esc === "x") {
+            const hex = inner.slice(i + 1, i + 3);
+            if (/^[0-9a-fA-F]{2}$/.test(hex)) {
+              res += String.fromCharCode(parseInt(hex, 16));
+              i += 2;
+            }
+          } else if (esc === "z") {
+            while (i + 1 < inner.length && /\s/.test(inner[i + 1])) i++;
+          } else if (/[0-9]/.test(esc)) {
+            let numStr = esc;
+            if (i + 1 < inner.length && /[0-9]/.test(inner[i + 1])) {
+              numStr += inner[++i];
+              if (i + 1 < inner.length && /[0-9]/.test(inner[i + 1])) {
+                numStr += inner[++i];
+              }
+            }
+            res += String.fromCharCode(parseInt(numStr, 10) & 0xff);
+          } else {
+            res += esc;
+          }
+        }
+        return res;
+      }
+
+      function transformLuaInline(sourceCode, keyArr, envelopeStr) {
+        const constList = [];
+        const constMap = new Map();
+
+        function registerConst(rawStr) {
+          if (constMap.has(rawStr)) {
+            return constMap.get(rawStr);
+          }
+          const idx = constList.length + 1;
+          constList.push(encodeToLuaDecEscape(rawStr, keyArr));
+          constMap.set(rawStr, idx);
+          return idx;
+        }
+
+        let i = 0;
+        const n = sourceCode.length;
+        let rebuilt = "";
+
+        function matchLongBracket(pos) {
+          if (sourceCode[pos] !== "[") return null;
+          let j = pos + 1;
+          while (j < n && sourceCode[j] === "=") j++;
+          if (j < n && sourceCode[j] === "[") {
+            const eqCount = j - (pos + 1);
+            const closeSeq = "]" + "=".repeat(eqCount) + "]";
+            const closeIdx = sourceCode.indexOf(closeSeq, j + 1);
+            if (closeIdx !== -1) {
+              return closeIdx + closeSeq.length;
+            }
+            return n;
+          }
+          return null;
+        }
+
+        while (i < n) {
+          if (sourceCode[i] === "-" && sourceCode[i + 1] === "-") {
+            const longEnd = matchLongBracket(i + 2);
+            if (longEnd !== null) {
+              i = longEnd;
+              rebuilt += " ";
+            } else {
+              while (i < n && sourceCode[i] !== "\n" && sourceCode[i] !== "\r") i++;
+              rebuilt += " ";
+            }
+            continue;
+          }
+
+          if (sourceCode[i] === "[") {
+            const longEnd = matchLongBracket(i);
+            if (longEnd !== null) {
+              const token = sourceCode.slice(i, longEnd);
+              const parsed = parseLuaStringToken(token);
+              const idx = registerConst(parsed);
+              rebuilt += `(_D(${idx}))`;
+              i = longEnd;
+              continue;
+            }
+          }
+
+          if (sourceCode[i] === '"' || sourceCode[i] === "'") {
+            const quote = sourceCode[i];
+            let j = i + 1;
+            while (j < n) {
+              if (sourceCode[j] === "\\") {
+                j += 2;
+                continue;
+              }
+              if (sourceCode[j] === quote) {
+                j++;
+                break;
+              }
+              j++;
+            }
+            const token = sourceCode.slice(i, j);
+            const parsed = parseLuaStringToken(token);
+            const idx = registerConst(parsed);
+            rebuilt += `(_D(${idx}))`;
+            i = j;
+            continue;
+          }
+
+          if (/\s/.test(sourceCode[i])) {
+            while (i < n && /\s/.test(sourceCode[i])) i++;
+            rebuilt += " ";
+            continue;
+          }
+
+          rebuilt += sourceCode[i];
+          i++;
+        }
+
+        if (constList.length === 0) {
+          registerConst("ARULL_STUDIO");
+        }
+
+        constList.push(encodeToLuaDecEscape(envelopeStr, keyArr));
+
+        const cleanBody = rebuilt.trim();
+        return {
+          constArrayLua: "{" + constList.join(",") + "}",
+          bodyLua: cleanBody ? `do ${cleanBody} end` : "do end"
+        };
+      }
+
+      function createAuthenticatedEnvelope(sourceCode) {
+        const plainBytes = textEncoder.encode(sourceCode);
+        const saltBytes  = randomBytes(16);
+        const saltHex    = bytesToHex(saltBytes);
+
+        const keyStream = sha256StringBytes(`${SITE_CIPHER_KEY}::${saltHex}`);
+        const cipherBytes = new Uint8Array(plainBytes.length);
+
+        for (let i = 0; i < plainBytes.length; i++) {
+          const k = (keyStream[i % 32] ^ ((i * 31 + saltBytes[i % 16]) & 0xff)) & 0xff;
+          cipherBytes[i] = (plainBytes[i] ^ k) & 0xff;
+        }
+
+        const cipherHex = bytesToHex(cipherBytes);
+        const macBytes  = sha256StringBytes(`${SITE_AUTH_KEY}::${saltHex}::${cipherHex}`);
+        const macHex    = bytesToHex(macBytes);
+
+        return `${MAGIC_PREFIX}${saltHex}$${macHex}$${cipherHex}`;
+      }
+
+      function buildHeaderBanner() {
+        if (!optBannerEl || !optBannerEl.checked) return "";
+        const ownerLine = (optDiscordOwnerEl && optDiscordOwnerEl.value || "").trim() || "Discord Owner : https://discord.com/users/1410357384504495126";
+        return [
+          ...ASCII_BANNER_LINES,
+          ownerLine,
+          "",
+          "]]--"
+        ].join("\n") + "\n";
+      }
+
+      function obfuscateLua(sourceCode) {
+        let keyArr;
+        if (optRandomKeyEl && optRandomKeyEl.checked) {
+          const len = Math.floor(Math.random() * 3) + 1;
+          keyArr = Array.from(randomBytes(len)).map(b => (b === 0 ? 43 : b));
+        } else {
+          keyArr = [43];
+        }
+
+        const envelopeStr = createAuthenticatedEnvelope(sourceCode);
+        const keyTableLua = "{" + keyArr.join(",") + "}";
+        const decoderFn =
+          'local function _D(_i) local _c=_M[_i] if _c~=nil then return _c end local _s=_C[_i] if type(_s)~="string"then return _s end local _o={} for _p=1,#_s do local _b=string.byte(_s,_p) _o[_p]=string.char(bit32.bxor(_b,_K[((_p-1)%#_K)+1])) end local _r=table.concat(_o) _M[_i]=_r return _r end';
+
+        let constTableLua;
+        let execLineLua;
+
+        if (optFullChunkEl && optFullChunkEl.checked) {
+          const c1 = encodeToLuaDecEscape(sourceCode, keyArr);
+          const c2 = encodeToLuaDecEscape(envelopeStr, keyArr);
+          constTableLua = `{${c1},${c2}}`;
+          execLineLua = 'do return assert(loadstring(_D(1)))(...) end';
+        } else {
+          const transformed = transformLuaInline(sourceCode, keyArr, envelopeStr);
+          constTableLua = transformed.constArrayLua;
+          execLineLua = transformed.bodyLua;
+        }
+
+        const header = buildHeaderBanner();
+        const codeLines = [
+          "return(function(...)",
+          `local _C=${constTableLua}`,
+          `local _K=${keyTableLua}`,
+          "local _M={}",
+          decoderFn,
+          execLineLua,
+          "end)(...)"
+        ];
+
+        return header + codeLines.join("\n");
+      }
+
+      function deobfuscateLua(obfuscatedText) {
+        const kMatch = obfuscatedText.match(/local\s+_K\s*=\s*\{([0-9,\s]+)\}/);
+        const cMatch = obfuscatedText.match(/local\s+_C\s*=\s*\{([\s\S]*?)\}\s*\r?\n\s*local\s+_K\s*=/);
+
+        if (!kMatch || !cMatch) {
+          return {
+            ok: false,
+            error: "Ditolak: Format script ini bukan hasil obfuscator dari ARULL STUDIO (obfuscator luar tidak didukung)."
+          };
+        }
+
+        const keyArr = kMatch[1]
+          .split(",")
+          .map(s => parseInt(s.trim(), 10))
+          .filter(n => !Number.isNaN(n) && n >= 0 && n <= 255);
+
+        if (keyArr.length === 0) {
+          return {
+            ok: false,
+            error: "Ditolak: Kunci _K tidak valid atau bukan berasal dari ARULL STUDIO."
+          };
+        }
+
+        const rawCBlock = cMatch[1];
+        const strTokens = rawCBlock.match(/"(?:\\.|[^"\\])*"/g);
+        if (!strTokens || strTokens.length === 0) {
+          return {
+            ok: false,
+            error: "Ditolak: Tabel konstanta _C kosong atau telah rusak."
+          };
+        }
+
+        let matchedEnvelope = null;
+
+        for (let idx = strTokens.length - 1; idx >= 0; idx--) {
+          const parsedEscaped = parseLuaStringToken(strTokens[idx]);
+          const decodedBytes = new Uint8Array(parsedEscaped.length);
+          for (let p = 0; p < parsedEscaped.length; p++) {
+            const b = parsedEscaped.charCodeAt(p) & 0xff;
+            const k = keyArr[p % keyArr.length];
+            decodedBytes[p] = (b ^ k) & 0xff;
+          }
+          let candidateStr = "";
+          try {
+            candidateStr = textDecoder.decode(decodedBytes);
+          } catch {
+            continue;
+          }
+
+          if (candidateStr.startsWith(MAGIC_PREFIX)) {
+            matchedEnvelope = candidateStr;
+            break;
+          }
+        }
+
+        if (!matchedEnvelope) {
+          return {
+            ok: false,
+            error: "Ditolak: Script ini bukan hasil obfuscator dari ARULL STUDIO (signature tidak ditemukan)."
+          };
+        }
+
+        const sigRegex = /^AS26\$V2\$([0-9a-fA-F]{32})\$([0-9a-fA-F]{64})\$([0-9a-fA-F]*)$/;
+        const match = matchedEnvelope.match(sigRegex);
+
+        if (!match) {
+          return {
+            ok: false,
+            error: "Ditolak: Struktur signature ARULL STUDIO rusak."
+          };
+        }
+
+        const saltHex   = match[1].toLowerCase();
+        const macHex    = match[2].toLowerCase();
+        const cipherHex = match[3].toLowerCase();
+
+        const expectedMacBytes = sha256StringBytes(`${SITE_AUTH_KEY}::${saltHex}::${cipherHex}`);
+        const expectedMacHex   = bytesToHex(expectedMacBytes);
+
+        if (macHex !== expectedMacHex) {
+          return {
+            ok: false,
+            error: "Ditolak: Signature ARULL STUDIO tidak cocok atau script hasil obfuscate telah dimodifikasi."
+          };
+        }
+
+        const saltBytes   = hexToBytes(saltHex);
+        const cipherBytes = cipherHex.length === 0 ? new Uint8Array(0) : hexToBytes(cipherHex);
+
+        if (!saltBytes || !cipherBytes) {
+          return {
+            ok: false,
+            error: "Ditolak: Data payload terenkripsi tidak valid."
+          };
+        }
+
+        const keyStream = sha256StringBytes(`${SITE_CIPHER_KEY}::${saltHex}`);
+        const plainBytes = new Uint8Array(cipherBytes.length);
+
+        for (let i = 0; i < cipherBytes.length; i++) {
+          const k = (keyStream[i % 32] ^ ((i * 31 + saltBytes[i % 16]) & 0xff)) & 0xff;
+          plainBytes[i] = (cipherBytes[i] ^ k) & 0xff;
+        }
+
+        try {
+          const restored = textDecoder.decode(plainBytes);
+          return {
+            ok: true,
+            code: restored
+          };
+        } catch {
+          return {
+            ok: false,
+            error: "Ditolak: Gagal memulihkan teks UTF-8 dari payload."
+          };
+        }
+      }
+
+      function showStatus(type, message) {
+        statusEl.className = "status-banner show " + type;
+        statusEl.textContent = message;
+      }
+
+      function clearStatus() {
+        statusEl.className = "status-banner";
+        statusEl.textContent = "";
+      }
+
+      function updateMeta() {
+        const inVal = inputEl.value;
+        const outVal = outputEl.value;
+        const inLines = inVal ? inVal.split(/\r\n|\r|\n/).length : 0;
+        const outLines = outVal ? outVal.split(/\r\n|\r|\n/).length : 0;
+        if (inputMetaEl) {
+          inputMetaEl.textContent = `${inLines} baris | ${inVal.length} karakter`;
+        }
+        if (outputMetaEl) {
+          outputMetaEl.textContent = `${outLines} baris | ${outVal.length} karakter`;
+        }
+      }
+
+      downloadExtEl.addEventListener("change", () => {
+        if (btnDownloadTxtEl) {
+          btnDownloadTxtEl.textContent = `Unduh file${downloadExtEl.value}`;
+        } else {
+          btnDownloadEl.textContent = `Unduh file${downloadExtEl.value}`;
+        }
+      });
+
+      document.getElementById("btnObfuscate").addEventListener("click", () => {
+        const raw = inputEl.value;
+        if (!raw.trim()) {
+          showStatus("warn", "Masukkan atau tempel script Luau terlebih dahulu sebelum melakukan Obfuscate.");
+          return;
+        }
+        const obf = obfuscateLua(raw);
+        outputEl.value = obf;
+        lastMode = "obfuscated";
+        updateMeta();
+        showStatus("ok", "Berhasil Obfuscate! Format ARULL STUDIO (_C, _K, _M, _D) telah diterapkan dan terkunci eksklusif.");
+      });
+
+      document.getElementById("btnDeobfuscate").addEventListener("click", () => {
+        const raw = inputEl.value;
+        if (!raw.trim()) {
+          showStatus("warn", "Tempel hasil obfuscate dari ARULL STUDIO pada kolom Input terlebih dahulu.");
+          return;
+        }
+        const res = deobfuscateLua(raw);
+        if (!res.ok) {
+          outputEl.value = "";
+          updateMeta();
+          showStatus("err", res.error);
+          return;
+        }
+        outputEl.value = res.code;
+        lastMode = "deobfuscated";
+        updateMeta();
+        showStatus("ok", "Berhasil Deobfuscate! Script asli dipulihkan 100% utuh seperti semula.");
+      });
+
+      fileInputEl.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        uploadedBaseName = extractBaseFileName(file.name);
+        const reader = new FileReader();
+        reader.onload = () => {
+          inputEl.value = String(reader.result || "");
+          updateMeta();
+          showStatus("ok", `File "${file.name}" berhasil dimuat.`);
+        };
+        reader.readAsText(file, "UTF-8");
+        fileInputEl.value = "";
+      });
+
+      const btnPasteEl = document.getElementById("btnPaste");
+      if (btnPasteEl) {
+        btnPasteEl.addEventListener("click", async () => {
+          try {
+            const text = await navigator.clipboard.readText();
+            inputEl.value = text;
+            updateMeta();
+            showStatus("ok", "Teks dari clipboard berhasil ditempel ke Input.");
+          } catch {
+            showStatus("warn", "Izin clipboard diblokir browser. Silakan tempel manual (Ctrl+V / tahan tempel).");
+          }
+        });
+      }
+
+      document.getElementById("btnClear").addEventListener("click", () => {
+        inputEl.value = "";
+        outputEl.value = "";
+        uploadedBaseName = "";
+        updateMeta();
+        clearStatus();
+      });
+
+      const btnSampleEl = document.getElementById("btnSample");
+      if (btnSampleEl) {
+        btnSampleEl.addEventListener("click", () => {
+          uploadedBaseName = "ContohScript";
+          inputEl.value = [
+            "-- Contoh Script Roblox Luau (ARULL STUDIO)",
+            'local RunService = game:GetService("RunService")',
+            'if RunService:IsClient() then',
+            '    local allowed = false',
+            '    local lp = game:GetService("Players").LocalPlayer',
+            '    if lp then',
+            '        print("Welcome to ARULL STUDIO:", lp.Name)',
+            '    end',
+            'end'
+          ].join("\n");
+          updateMeta();
+          clearStatus();
+        });
+      }
+
+      document.getElementById("btnCopy").addEventListener("click", async () => {
+        const out = outputEl.value;
+        if (!out) {
+          showStatus("warn", "Belum ada hasil output untuk disalin.");
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(out);
+          showStatus("ok", "Hasil output berhasil disalin ke clipboard.");
+        } catch {
+          outputEl.select();
+          document.execCommand("copy");
+          showStatus("ok", "Hasil output berhasil disalin.");
+        }
+        if (btnCopyTxtEl) {
+          btnCopyTxtEl.textContent = "Tersalin!";
+          setTimeout(() => {
+            btnCopyTxtEl.textContent = "Salin semua script";
+          }, 1500);
+        }
+      });
+
+      const btnMoveEl = document.getElementById("btnMoveToInput");
+      if (btnMoveEl) {
+        btnMoveEl.addEventListener("click", () => {
+          const out = outputEl.value;
+          if (!out) {
+            showStatus("warn", "Belum ada hasil output untuk dipindahkan.");
+            return;
+          }
+          inputEl.value = out;
+          outputEl.value = "";
+          updateMeta();
+          showStatus("ok", "Hasil output dipindahkan ke kolom Input untuk diuji ulang.");
+        });
+      }
+
+      btnDownloadEl.addEventListener("click", () => {
+        const out = outputEl.value;
+        if (!out) {
+          showStatus("warn", "Belum ada hasil output untuk diunduh.");
+          return;
+        }
+        const ext = downloadExtEl.value || ".luau";
+        const baseName = uploadedBaseName || "arullstudio";
+        const tag = lastMode === "obfuscated" ? "_Obfuscator" : ".deobfuscator";
+        const fileName = baseName + tag + ext;
+        const mimeType = ext === ".txt" ? "text/plain;charset=utf-8" : "application/octet-stream";
+
+        const blob = new Blob([out], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showStatus("ok", `File "${fileName}" berhasil diunduh.`);
+      });
+
+      inputEl.addEventListener("input", updateMeta);
+      updateMeta();
+    })();
+  </script>
+</body>
+</html>
